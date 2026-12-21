@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alidis IDI ISSILAMOU — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --bg2: #111115;
+    --bg3: #18181e;
+    --accent: #00e5c8;
+    --accent2: #7b5cfa;
+    --text: #f0f0f5;
+    --muted: #6b6b80;
+    --border: rgba(255,255,255,0.07);
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--accent); color: #000; }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(10,10,12,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0; height: 1px;
+    background: var(--accent); transform: scaleX(0); transition: transform 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
+
+  /* ─── HERO ─── */
+  #accueil {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 8rem; padding-bottom: 4rem;
+    position: relative;
+  }
+
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 2rem; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name .line2 { color: transparent; -webkit-text-stroke: 1px rgba(240,240,245,0.3); }
+  .hero-name .accent-word { color: var(--accent); }
+
+  .hero-desc {
+    max-width: 480px;
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: var(--accent);
+    color: #000;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: #fff; transform: translateY(-2px); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  /* ─── BG DECOR ─── */
+  .hero-grid {
+    position: fixed; inset: 0; z-index: -1;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 0%, black 30%, transparent 80%);
+  }
+  .hero-glow {
+    position: fixed; top: -200px; left: -200px; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,229,200,0.06) 0%, transparent 65%);
+    z-index: -1; pointer-events: none;
+  }
+
+  /* ─── SECTION TITLES ─── */
+  .section-header { margin-bottom: 3.5rem; }
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  /* ─── PROFIL ─── */
+  .profil-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .profil-text p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    margin-bottom: 1rem;
+  }
+
+  .profil-highlight {
+    padding: 1.5rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 2px;
+    margin-top: 1.5rem;
+  }
+  .profil-highlight p {
+    color: var(--text);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  .profil-info { display: flex; flex-direction: column; gap: 1rem; }
+  .info-row {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: border-color 0.2s;
+  }
+  .info-row:hover { border-color: rgba(0,229,200,0.3); }
+  .info-icon {
+    font-size: 1.2rem; margin-top: 2px; flex-shrink: 0;
+  }
+  .info-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+  .info-value { font-size: 0.9rem; color: var(--text); }
+
+  /* ─── PARCOURS ─── */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding-left: 1.5rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -2rem; top: 0.35rem;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    transform: translateX(-3px);
+  }
+
+  .timeline-date {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+  .timeline-role {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .timeline-org {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+  .timeline-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .timeline-tabs {
+    display: flex; gap: 0.5rem; margin-bottom: 2.5rem;
+  }
+  .tab-btn {
+    padding: 0.5rem 1.25rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #000; }
+  .tab-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ─── COMPÉTENCES ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    transition: all 0.25s;
+  }
+  .skill-card:hover {
+    border-color: rgba(0,229,200,0.3);
+    transform: translateY(-4px);
+    background: var(--bg3);
+  }
+
+  .skill-card-title {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 0.78rem;
+    color: var(--text);
+    font-family: var(--font-mono);
+    transition: all 0.15s;
+  }
+  .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+  .skill-tag.learning { border-color: rgba(123,92,250,0.4); color: var(--accent2); }
+
+  /* ─── CERTIFICATIONS ─── */
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .cert-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .cert-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .cert-card:hover { border-color: rgba(0,229,200,0.3); transform: translateY(-4px); }
+  .cert-org {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .cert-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .cert-year {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .cert-link {
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: gap 0.2s;
+  }
+  .cert-link:hover { gap: 0.7rem; }
+
+  /* ─── PROJETS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.25s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover { border-color: rgba(0,229,200,0.3); transform: translateY(-4px); }
+
+  .project-img {
+    width: 100%; aspect-ratio: 16/9;
+    background: var(--bg3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .project-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+
+  .project-type {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .project-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .project-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+    flex: 1;
+  }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .stack-chip {
+    padding: 0.2rem 0.6rem;
+    background: rgba(0,229,200,0.07);
+    border: 1px solid rgba(0,229,200,0.2);
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .contact-item:hover { border-color: rgba(0,229,200,0.3); transform: translateX(4px); }
+  .contact-icon { font-size: 1.2rem; }
+  .contact-text { font-size: 0.88rem; color: var(--text); }
+  .contact-sub { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-group label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .form-group input,
+  .form-group textarea {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { min-height: 120px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; } 50% { opacity: 0; }
+  }
+  .cursor {
+    display: inline-block;
+    width: 3px; height: 0.8em;
+    background: var(--accent);
+    margin-left: 4px;
+    vertical-align: middle;
+    animation: blink 1s infinite;
+  }
+
+  .fade-in { animation: fadeInUp 0.7s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; opacity: 0; }
+  .delay-2 { animation-delay: 0.25s; opacity: 0; }
+  .delay-3 { animation-delay: 0.4s; opacity: 0; }
+  .delay-4 { animation-delay: 0.55s; opacity: 0; }
+  .delay-5 { animation-delay: 0.7s; opacity: 0; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .profil-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+  }
+
+  /* Project visual placeholders */
+  .proj-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .p1 { background: linear-gradient(135deg, #0f1a2e 0%, #0a2040 100%); color: rgba(0,229,200,0.4); }
+  .p2 { background: linear-gradient(135deg, #1a0f2e 0%, #200a40 100%); color: rgba(123,92,250,0.4); }
+  .p3 { background: linear-gradient(135deg, #0f2e1a 0%, #0a400f 100%); color: rgba(0,200,100,0.4); }
+  .p4 { background: linear-gradient(135deg, #2e1a0f 0%, #40200a 100%); color: rgba(250,160,0,0.4); }
+
+
+    /* ─── LIEN VERS LA PAGE DE STAGE ─── */
+  .role-link { color: var(--accent); text-decoration: none; border-bottom: 1px dashed var(--accent); }
+  .role-link:hover { border-bottom-style: solid; }
+  .stage-link { display: inline-block; margin-top: 0.6rem; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+  .stage-link:hover { text-decoration: underline; }
+/* ─── PAGE STAGE ─── */
+  .back-link { display: inline-block; margin-bottom: 2rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+  .back-link:hover { text-decoration: underline; }
+  .stage-lead { max-width: 760px; color: var(--muted); font-size: 0.95rem; line-height: 1.9; margin-bottom: 2.5rem; }
+  .stage-intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+  .stage-fact { padding: 1.1rem 1.25rem; background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 4px; }
+  .stage-fact .k { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .stage-fact .v { font-size: 0.92rem; color: var(--text); margin-top: 0.2rem; }
+  .real-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .real-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 1.6rem; display: flex; flex-direction: column; transition: all 0.25s; }
+  .real-card:hover { border-color: rgba(0,229,200,0.3); transform: translateY(-4px); }
+  .real-date { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .real-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .real-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 0.8rem; }
+  .real-list { list-style: none; margin-bottom: 1.1rem; flex: 1; }
+  .real-list li { font-size: 0.82rem; color: var(--muted); line-height: 1.6; padding-left: 1.1rem; position: relative; margin-bottom: 0.3rem; }
+  .real-list li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+  .real-sub { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin: 3.5rem 0 1.5rem; }
+  .sec-block { margin-top: 5rem; }
+  .schema-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; }
+  .schema-fig { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .schema-fig figcaption { color: var(--muted); font-size: 0.8rem; padding: 0.8rem 1rem; line-height: 1.6; border-top: 1px solid var(--border); }
+  .dg { width: 100%; height: auto; display: block; padding: 0.75rem; }
+  .dg .b { fill: var(--bg3); stroke: var(--accent); stroke-width: 1.5; }
+  .dg .m { fill: rgba(123,92,250,0.16); stroke: var(--accent2); stroke-width: 2; }
+  .dg .o { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; }
+  .dg .a { stroke: var(--accent); stroke-width: 2; fill: none; }
+  .dg .ad { stroke-dasharray: 5 4; }
+  .dg .mk { fill: var(--accent); }
+  .dg text { fill: var(--text); font-family: var(--font-mono); font-size: 13px; text-anchor: middle; dominant-baseline: middle; }
+  .dg text.s { font-size: 11px; fill: var(--muted); }
+  .dg text.h { font-size: 13px; font-weight: 500; fill: var(--accent); }
+  .dg text.t { font-size: 13px; font-weight: 500; }
+  .dg text.l { text-anchor: start; }
+  .comp-wrap { overflow-x: auto; }
+  .comp-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .comp-table th, .comp-table td { text-align: left; padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .comp-table th { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .comp-table td:first-child { color: var(--text); width: 32%; }
+  .comp-table td:last-child { color: var(--muted); }
+  #stage-2026 { display: none; }
+  #stage-2026.open { display: block; }
+  #stage-2026 .sec-block .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+  .sec-block { margin-top: 5rem; }
+
+  /* ─── CERTIFICATS PROTÉGÉS ─── */
+  .cert-modal { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 1.5rem; background: rgba(5,5,8,0.88); }
+  .cert-modal.open { display: flex; }
+  .cert-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 1.75rem; width: 100%; max-width: 440px; max-height: 92vh; overflow: auto; }
+  .cert-box.wide { max-width: 980px; }
+  .cert-box h3 { font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 1rem; padding-right: 2rem; }
+  .cert-close { float: right; background: none; border: none; color: var(--muted); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+  .cert-close:hover { color: var(--text); }
+  .cert-form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .cert-form input { flex: 1; min-width: 180px; padding: 0.75rem 0.9rem; background: var(--bg3); border: 1px solid var(--border); border-radius: 3px; color: var(--text); font-family: var(--font-mono); font-size: 0.85rem; }
+  .cert-form button { padding: 0.75rem 1.2rem; background: var(--accent); color: #000; border: none; border-radius: 3px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+  .cert-msg { margin-top: 0.8rem; font-size: 0.8rem; color: var(--muted); min-height: 1.2rem; }
+  .cert-msg.err { color: #ff6b6b; }
+  .cert-fig { margin: 0 0 1.5rem; }
+  .cert-fig:last-child { margin-bottom: 0; }
+  .cert-fig figcaption { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); margin-bottom: 0.5rem; line-height: 1.5; }
+  .cert-img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 3px; background: #fff; }
+
+:root{--side:232px;--rail:60px}
+body{padding-left:var(--side);transition:padding .25s}
+#side{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.15rem;position:fixed;top:0;bottom:0;left:0;right:auto;width:var(--side);padding:.6rem .5rem;overflow:hidden auto;background:var(--bg2);border:0;border-right:1px solid var(--border);border-radius:0 20px 20px 0;z-index:90;transition:width .25s;backdrop-filter:none}
+#side>*{flex:none}
+#side .head{display:flex;align-items:center;gap:.8rem;margin-bottom:.5rem}
+#toggle{width:44px;height:40px;background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:10px;font-size:1.1rem;cursor:pointer}
+#side a{display:flex;align-items:center;gap:.8rem;padding:.6rem;border-radius:12px;color:var(--text);font:400 .95rem var(--font-body);text-decoration:none;white-space:nowrap}
+#side a span{width:1.5rem;flex:none;text-align:center}
+#side b{font-weight:500}
+#side .home{border:1px solid var(--accent);color:var(--accent)}
+#side a:hover,#side a.active{background:var(--bg3);color:var(--accent)}
+#side hr{width:100%;border:0;border-top:1px solid var(--border);margin:.4rem 0}
+.txt{line-height:1.7;opacity:.8}.intro{max-width:70ch;margin-bottom:2rem}
+.skill-card pre{margin-top:1rem;padding:.8rem;background:var(--bg);border-radius:8px;font:.8rem/1.6 var(--font-mono);color:var(--accent);overflow-x:auto}
+blockquote{margin-top:2rem;padding:1.2rem 1.5rem;border-left:3px solid var(--accent);background:var(--bg2);line-height:1.7}
+@media(min-width:901px){body.mini{--side:var(--rail)}body.mini #side b,body.mini #side .nav-logo{display:none}}
+@media(max-width:900px){body{padding-left:var(--rail)}section{padding-left:1rem;padding-right:1rem}#side{width:var(--rail)}#side b,#side .nav-logo{display:none}body.menu #side{width:240px}body.menu #side b,body.menu #side .nav-logo{display:inline}body.menu #veil{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:85}}
+@media(max-width:600px){#accueil h1{font-size:8.5vw;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){body,#side{transition:none}}
+.synth{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+.synth table{width:100%;min-width:860px;border-collapse:collapse;font-size:.78rem}
+.synth th,.synth td{border:1px solid var(--border);padding:.5rem;text-align:center}
+.synth td:first-child,.synth th:first-child{text-align:left;min-width:200px}
+.synth thead th{background:var(--bg3);font-weight:500;font-size:.72rem}
+.synth .grp th{background:var(--bg2);color:var(--accent);text-align:left}
+.synth a{color:var(--text)}.synth small{display:block;opacity:.6}
+.synth .ok{color:var(--accent);font-size:1.1rem}
+</style>
+</head>
+<body>
+
+<div class="hero-grid"></div>
+<div class="hero-glow"></div>
+
+<!-- ─── NAV ─── -->
+<nav id="side" aria-label="Menu principal"><div class="head"><button id="toggle" type="button" aria-controls="side" aria-label="Ouvrir ou rétracter le menu">☰</button><span class="nav-logo">AI<span>.</span></span></div><a class="home" href="#accueil" title="Accueil"><span>🏠</span><b>Accueil</b></a><a href="#profil" title="Profil"><span>👤</span><b>Profil</b></a><hr><a href="#parcours" title="Formation"><span>🎓</span><b>Formation</b></a><a href="#competences" title="Compétences"><span>🧩</span><b>Compétences</b></a><hr><a href="#stage-2026" title="Stage" onclick="openStage(event)"><span>💼</span><b>Stage</b></a><a href="#projets" title="Projets"><span>🗂️</span><b>Projets</b></a><a href="#certifications" title="Certifications"><span>📜</span><b>Certifications</b></a><a href="#synthese" title="Tableau de synthèse"><span>🧾</span><b>Synthèse E5</b></a><hr><a href="#veille" title="Veille Big Data"><span>📊</span><b>Veille Big Data</b></a><a href="#contact" title="Contact"><span>✉️</span><b>Contact</b></a></nav><div id="veil"></div>
+
+<!-- ─── HERO ─── -->
+<section id="accueil">
+  <div class="hero-tag fade-in delay-1">Etudiant en Informatique · BTS SIO SLAM</div>
+  <h1 class="hero-name fade-in delay-2">
+    Alidis<br>
+    <span class="line2">IDI ISSILAMOU</span><span class="accent-word">.</span>
+  </h1>
+  <p class="hero-desc fade-in delay-3">
+    Passionné par les nouvelles technologies la création d'applications web et logicielles.
+  </p>
+  <div class="hero-ctas fade-in delay-4">
+    <a href="#projets" class="btn-primary">Voir mes projets →</a>
+    <a href="#contact" class="btn-ghost">Me contacter</a>
+  </div>
+  <div class="hero-stats fade-in delay-5">
+    <div>
+      <div class="stat-num" id="stat-projets">3</div>
+      <div class="stat-label">Projets réalisés</div>
+    </div>
+    <div>
+      <div class="stat-num" id="stat-techno">13</div>
+      <div class="stat-label">Technologies</div>
+    </div>
+    <div>
+      <div class="stat-num" id="stat-stages">4</div>
+      <div class="stat-label">Stages</div>
+    </div>
+    <div>
+      <div class="stat-num" id="stat-certifs">4</div>
+      <div class="stat-label">Certifications</div>
+    </div>
+  </div>
+</section>
+
+<section id="profil">
+  <div class="section-header">
+    <div class="section-tag">01 / Profil</div>
+    <h2 class="section-title">Qui suis-je ?</h2>
+  </div>
+  <div class="profil-grid">
+    <div class="profil-text">
+      <p>Je suis étudiant en deuxième année de BTS Services Informatiques aux Organisations option SLAM. Passionné par les nouvelles technologie tel que l'informatique et souhaitant poursuivre mes études dans cette direction j’ai intégré le BTS SIO afin de pouvoir intégrer une école d'ingénieur.  </p>
+      <p>Mon objectif : intégrer un Bac+3 dans le développement fullstack, pour poursuivre dans un Master DevSecOps ou une école d'ingénieur. Je m'intéresse également aux problématiques de cybersécurité et à l'architecture logicielle.</p>
+      <div class="profil-highlight">
+        <p>🔍 Actuellement à la recherche d'une alternance — disponible à partir de septembre 2027, secteur de Paris.</p>
+      </div>
+    </div>
+    <div class="profil-info">
+      <div class="info-row">
+        <div class="info-icon">🎓</div>
+        <div>
+          <div class="info-label">Formation</div>
+          <div class="info-value">BTS SIO option SLAM</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Localisation</div>
+          <div class="info-value">Nemours, île de france</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">💼</div>
+        <div>
+          <div class="info-label">Statut</div>
+          <div class="info-value">Disponible — Alternance 2027</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🌐</div>
+        <div>
+          <div class="info-label">Langues</div>
+          <div class="info-value">Français (natif) · Anglais (B2)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="section-header">
+    <div class="section-tag">02 / Parcours</div>
+    <h2 class="section-title">Mon parcours</h2>
+  </div>
+
+  <div class="timeline-tabs">
+    <button class="tab-btn active" onclick="switchTab('scolaire', this)">Scolaire</button>
+    <button class="tab-btn" onclick="switchTab('pro', this)">Professionnel</button>
+  </div>
+
+  <div id="tab-scolaire" class="tab-panel active">
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2025 — 2027</div>
+        <div class="timeline-role">BTS SIO — Option SLAM</div>
+        <div class="timeline-org">Lycée Louis Armand , Paris 15e — Île de France</div>
+        <div class="timeline-desc">BTS Services Informatiques aux Organisations, spécialité Solutions Logicielles et Applications Métiers. Formation en cours.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2023 — 2025</div>
+        <div class="timeline-role">Classe Préparatoire au Grande Ecole — Technologie et
+Sciences Industrielle</div>
+        <div class="timeline-org"> lycée Du Hainaut, Valenciennes — Haute france</div>
+        
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2023</div>
+        <div class="timeline-role">BAC STI2D</div>
+        <div class="timeline-org"> Baccalauréat Sciences et Technologies de l’Industrie et du
+Développement Durable au Lycée Lafayette, Champagne-sur-Seine — Île de France</div>
+        <div class="timeline-desc">BAC STI2D. Options : Systèmes d’Information et du
+Numériques.</div>
+      </div>
+    </div>
+  </div>
+  <div id="tab-pro" class="tab-panel">
+    <div class="timeline">
+         <div class="timeline-item">
+          <div class="timeline-date">2026/2027</div>
+          <div class="timeline-role">Stage AU SERVICE DÉVELOPPEMENT</div>
+          <div class="timeline-org">Réalisation d'un stage en informatique à la D.S.I.N(Direction des Systèmes d'Information et du Numérique) de la Mairie de Paris</div>
+          </div>
+    <div class="timeline">
+          <div class="timeline-item">
+          <div class="timeline-date">2025/2026</div>
+          <div class="timeline-role"><a href="#stage-2026" class="role-link" onclick="openStage(event)">Stage AU SERVICE DÉVELOPPEMENT</a></div>
+          <div class="timeline-org">Réalisation d'un stage en informatique à la D.S.I.N(Direction des Systèmes d'Information et du Numérique) de la Mairie de Paris</div>
+          <a href="#stage-2026" class="stage-link" onclick="openStage(event)">Voir le détail du stage →</a>
+          </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2019/2020</div>
+        <div class="timeline-role">Stage AU SERVICE SUPPORT
+        </div>
+        <div class="timeline-org">Paris Agglomération — Paris</div>
+        <div class="timeline-desc">Réalisation d’
+un stage à Enegie Paris chez Econocom m'a permis de découvrir le métier de technicien en informatique et
+gérer un parc informatique en gérant différent matériaux et
+préparer et mettant différent au broker les matériels obsolètes.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2018/2019</div>
+        <div class="timeline-role">Stage AU SERVICE DÉVELOPPEMENT</div>
+        <div class="timeline-org">Réalisation d'
+un stage en informatique à la D.S.I.N(Direction
+des Systèmes d'Information et du Numérique) de la Mairie
+de Paris</div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="section-header">
+    <div class="section-tag">03 / Compétences</div>
+    <h2 class="section-title">Mes compétences</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-title">Langages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">PHP</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">C#</span>
+        <span class="skill-tag learning">Rust ✦</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Frameworks & Libs</div>
+      <div class="skill-tags">
+        <span class="skill-tag learning">React ✦</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Outils & Env.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Git / GitHub</span>
+        <span class="skill-tag">VS Code</span>
+        <span class="skill-tag">IntelliJ</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Cybersécurité</div>
+      <div class="skill-tags">
+        <span class="skill-tag">RGPD</span>
+        <span class="skill-tag">E-BIOS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stage-2026">
+
+  <a href="#parcours" class="back-link" onclick="closeStage(event)">← Retour à mon parcours professionnel</a>
+  <div class="section-header">
+    <div class="section-tag">Stage · Service développement</div>
+    <h2 class="section-title">Stage de développement<br>Ville de Paris — STIN</h2>
+  </div>
+  <p class="stage-lead">Stage réalisé du 18 mai au 19 juin 2026 au Service Technique de l’Ingénierie et du Numérique (STIN) de la Mairie de Paris. Ma mission : refaire l’interface du MOOC de Lutèce, qui sert à former les personnes qui rejoignent la Ville de Paris, tout en découvrant le framework Lutece et son environnement de développement. Cette page regroupe tout ce que j’ai fait et appris pendant ces cinq semaines.</p>
+  <div class="stage-intro">
+    <div class="stage-fact"><div class="k">Organisation</div><div class="v">Mairie de Paris — STIN</div></div>
+    <div class="stage-fact"><div class="k">Période</div><div class="v">Du 18/05/26 au 19/06/26 (5 semaines)</div></div>
+    <div class="stage-fact"><div class="k">Mission</div><div class="v">Refonte de l’interface du MOOC de Lutèce</div></div>
+    <div class="stage-fact"><div class="k">Environnement</div><div class="v">Lutece · Java · Maven · Tomcat · FreeMarker · Markdown</div></div>
+  </div>
+<div class="sec-block" id="stg-journal">
+  <div class="section-header"><div class="section-tag">01 / Journal</div><h2 class="section-title">Journal du stage</h2></div>
+  <h3 class="real-sub" style="margin-top:2.5rem;">Semaine du 18 au 22 mai</h3>
+  <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">Lun. 18/05/26</div>
+        <div class="timeline-role">Accueil et mission</div>
+        <div class="timeline-desc">Matin : présentation de l’équipe STIN et du service. Après-midi : mission confiée pour les cinq semaines, suivre le MOOC de Lutèce puis refaire l’interface de formation destinée aux personnes qui rejoignent la Mairie de Paris.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Mar. 19/05/26</div>
+        <div class="timeline-role">Premier plugin Lutece</div>
+        <div class="timeline-desc">Génération d’un plugin dans la partie framework de Lutece, création des « métiers » utilisés et d’une classe métier avec des champs de saisie pour le poste d’une personne. Étude d’Apache FreeMarker.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Mer. 20/05/26</div>
+        <div class="timeline-role">Environnement de développement</div>
+        <div class="timeline-desc">Installation de Java JDK 21 et d’Apache Maven 3.9.6, création des variables d’environnement. Premier test de Maven : la compilation des plugins fonctionne. Étude des phases et des goals de Maven.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Jeu. 21/05/26</div>
+        <div class="timeline-role">Compilation et exécution</div>
+        <div class="timeline-desc">Matin : compilation du plugin créé. Après-midi : exécution du site en front office sur un serveur local Apache Tomcat 9.0.41. Problème rencontré dans la couche DAO du projet.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Ven. 22/05/26</div>
+        <div class="timeline-role">Séminaire IA STIN × Dynergie</div>
+        <div class="timeline-desc">Plénière sur l’IA le matin, ateliers l’après-midi. Détail plus bas dans cette page.</div>
+      </div>
+  </div>
+  <h3 class="real-sub" style="margin-top:2.5rem;">Semaine du 26 au 29 mai</h3>
+  <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">Mar. 26/05/26</div>
+        <div class="timeline-role">Session d’administration</div>
+        <div class="timeline-desc">Matin : session d’administration sur Lutece.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Mer. 27/05/26</div>
+        <div class="timeline-role">Droits dans Lutece</div>
+        <div class="timeline-desc">Étude des niveaux de droits (0 à 3) et des profils. Constat d’une incohérence entre le MOOC et le back office : le profil contributeur n’y a pas les mêmes droits.</div>
+      </div>
+  </div>
+  <h3 class="real-sub" style="margin-top:2.5rem;">Semaine du 1er au 5 juin</h3>
+  <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">Lun. 01/06/26</div>
+        <div class="timeline-role">Conventions de codage</div>
+        <div class="timeline-desc">Règles de nommage des classes, instances, variables et constantes, et des fichiers JSP utilisés pour l’affichage.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Mar. 02/06/26</div>
+        <div class="timeline-role">Fin d’initialisation du MOOC et Markdown</div>
+        <div class="timeline-desc">Matin : conclusion de l’initialisation du MOOC. Après-midi : création de pages en Markdown et apprentissage de sa syntaxe.</div>
+      </div>
+  </div>
+  <h3 class="real-sub" style="margin-top:2.5rem;">Semaine du 15 au 19 juin</h3>
+  <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">Lun. 15/06/26</div>
+        <div class="timeline-role">Arborescence et tests de connaissances</div>
+        <div class="timeline-desc">Matin : finalisation de l’arborescence du MOOC avec intégration de tests de connaissances, réalisation d’un test, puis test de la page web.</div>
+      </div>
+  </div>
+</div>
+
+<div class="sec-block" id="stg-realisations">
+  <div class="section-header"><div class="section-tag">02 / Réalisations</div><h2 class="section-title">Mes réalisations</h2></div>
+  <div class="real-grid">
+    <div class="real-card">
+      <div class="real-date">Du 18/05/26 au 19/06/26</div>
+      <div class="real-name">Refonte du MOOC de Lutèce</div>
+      <div class="real-desc">Mission principale : reprendre l’interface de formation destinée aux nouveaux arrivants de la Ville de Paris, après avoir suivi le MOOC existant.</div>
+      <ul class="real-list"><li>Chapitres : introduction (présentation, prérequis, composants), architecture de Lutece, structure de l’arbre de fichiers d’un plugin, initialisation de l’environnement de compilation</li><li>Construction de l’arborescence et rédaction des pages en Markdown</li><li>Ajout de tests de connaissances et d’activités, puis test des pages</li></ul>
+      <div class="project-stack"><span class="stack-chip">Lutece</span><span class="stack-chip">Markdown</span></div>
+    </div>
+    <div class="real-card">
+      <div class="real-date">19/05/26 au 21/05/26</div>
+      <div class="real-name">Création et test d’un plugin</div>
+      <div class="real-desc">Premier plugin développé avec le framework Lutece pour parcourir tout le cycle de développement.</div>
+      <ul class="real-list"><li>Génération du squelette du plugin</li><li>Classe métier avec formulaire de saisie (poste d’une personne)</li><li>Affichage avec Apache FreeMarker</li><li>Compilation avec Maven, exécution du site en front office</li><li>Analyse d’un problème dans la couche DAO</li></ul>
+      <div class="project-stack"><span class="stack-chip">Java</span><span class="stack-chip">FreeMarker</span><span class="stack-chip">Maven</span><span class="stack-chip">Tomcat</span></div>
+    </div>
+    <div class="real-card">
+      <div class="real-date">20/05/26</div>
+      <div class="real-name">Mise en place de l’environnement</div>
+      <div class="real-desc">Installation et configuration du poste pour compiler et tester les plugins.</div>
+      <ul class="real-list"><li>Java JDK 21 et Apache Maven 3.9.6, variables d’environnement</li><li>Maven exécute des goals par phases et gère les dépendances ; Apache Ant intervient pour la création de la base de données</li><li>Serveur local Apache Tomcat 9.0.41</li></ul>
+      <div class="project-stack"><span class="stack-chip">JDK 21</span><span class="stack-chip">Maven 3.9.6</span><span class="stack-chip">Ant</span><span class="stack-chip">Tomcat 9.0.41</span></div>
+    </div>
+    <div class="real-card">
+      <div class="real-date">26/05/26 au 27/05/26</div>
+      <div class="real-name">Droits et habilitations</div>
+      <div class="real-desc">Étude du système de droits de Lutece et vérification de sa cohérence avec le MOOC.</div>
+      <ul class="real-list"><li>Niveaux de droits de 0 à 3 selon le profil : administrateur technique, administrateur fonctionnel, webmaster, assistant webmaster</li><li>Incohérence relevée : le profil contributeur n’a pas, dans le back office, les droits décrits par le MOOC</li><li>Session d’administration du site</li></ul>
+      <div class="project-stack"><span class="stack-chip">Lutece</span><span class="stack-chip">Back office</span></div>
+    </div>
+    <div class="real-card">
+      <div class="real-date">01/06/26</div>
+      <div class="real-name">Conventions de codage</div>
+      <div class="real-desc">Règles de développement pour garder un code homogène entre les plugins.</div>
+      <ul class="real-list"><li>Instances d’objet préfixées par le nom de la classe, notation hongroise sans soulignement, abréviations évitées</li><li>Variables d’instance préfixées par un soulignement</li><li>Chaînes et valeurs numériques regroupées dans des constantes préfixées selon leur nature</li><li>JSP nommées Create, Modify, Manage, View, Confirm, List… selon la fonction</li></ul>
+      <div class="project-stack"><span class="stack-chip">Java</span><span class="stack-chip">JSP</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="sec-block" id="stg-notions">
+  <div class="section-header"><div class="section-tag">03 / Notions</div><h2 class="section-title">Notions et outils étudiés</h2></div>
+  <div class="real-grid">
+    <div class="real-card">
+      <div class="real-date">Notion</div>
+      <div class="real-name">Framework et Lutece</div>
+      <div class="real-desc">Un framework est un ensemble de code de base qui facilite la création de projets.</div>
+      <ul class="real-list"><li>Lutece : CMS et framework de développement open source créé par la Ville de Paris en 2001, distribué comme logiciel libre depuis 2002</li><li>Écrit en Java, modulaire, extensible par plugins (authentification, moteurs de recherche, workflow, reporting…)</li><li>Sert à créer sites internet, intranet, extranet et applications métier</li></ul>
+      <div class="project-stack"></div>
+    </div>
+    <div class="real-card">
+      <div class="real-date">Notion</div>
+      <div class="real-name">Intranet et extranet</div>
+      <div class="real-desc">Deux types de réseaux construits avec les technologies d’internet.</div>
+      <ul class="real-list"><li>Intranet : réseau local privé, non ouvert aux connexions publiques</li><li>Extranet : position intermédiaire, ouvert à certaines personnes disposant d’un compte avec identifiant et mot de passe</li></ul>
+      <div class="project-stack"></div>
+    </div>
+    <div class="real-card">
+      <div class="real-date">Notion</div>
+      <div class="real-name">Les trois composants de Lutece</div>
+      <div class="real-desc">Un plugin Lutece peut contenir trois types de composants.</div>
+      <ul class="real-list"><li>XPages : le front office, visible par les internautes</li><li>Admin features : le back office</li><li>Daemons : traitements sans interface utilisateur</li></ul>
+      <div class="project-stack"></div>
+    </div>
+    <div class="real-card">
+      <div class="real-date">Notion</div>
+      <div class="real-name">Apache FreeMarker</div>
+      <div class="real-desc">Moteur de templates Java qui produit du texte (pages HTML, e-mails, fichiers de configuration, code) à partir de modèles et de données.</div>
+      <ul class="real-list"><li>Les modèles sont écrits en FreeMarker Template Language (FTL), un langage simple et spécialisé</li><li>Java prépare les données, le template s’occupe uniquement de leur présentation</li></ul>
+      <div class="project-stack"></div>
+    </div>
+    <div class="real-card">
+      <div class="real-date">Notion</div>
+      <div class="real-name">Markdown</div>
+      <div class="real-desc">Syntaxe légère pour rédiger les pages du MOOC.</div>
+      <ul class="real-list"><li>Titres avec # (niveaux 1 à 3), gras, italique, texte barré</li><li>Listes à puces et numérotées, liens, images, citations</li><li>Code en ligne et blocs de code, tableaux, lignes horizontales</li></ul>
+      <div class="project-stack"></div>
+    </div>
+  </div>
+</div>
+
+<div class="sec-block" id="stg-seminaire">
+  <div class="section-header"><div class="section-tag">04 / Séminaire</div><h2 class="section-title">Séminaire IA du 22 mai 2026</h2></div>
+  <div class="real-grid" style="grid-template-columns:1fr;">
+    <div class="real-card">
+      <div class="real-date">22/05/26</div>
+      <div class="real-name">Séminaire IA STIN × Dynergie</div>
+      <div class="real-desc">Journée organisée par le STIN avec Dynergie, société de conseil en IA : plénière le matin, ateliers l’après-midi.</div>
+      <ul class="real-list"><li>Généralités : histoire de l’IA (test de Turing en 1950, hivers de l’IA, transformers en 2017, ChatGPT en 2022), IA, machine learning, deep learning et IA générative</li><li>Fonctionnement d’un LLM : prédiction du mot le plus probable ; chambre chinoise de John Searle</li><li>Acteurs majeurs en quatre couches : matériel, cloud, modèles, applications</li><li>IA agentique : LLM seul, assistant, workflow, agent ; plateformes d’automatisation (Zapier, Make, n8n)</li><li>Démonstration en direct avec Google AI Studio autour de Paris Sport Vacances</li><li>Atelier « Recette, test et accessibilité » : plan de test, puis génération du même plan par IA pour comparer</li></ul>
+      <div class="project-stack"><span class="stack-chip">IA générative</span><span class="stack-chip">LLM</span><span class="stack-chip">Agents IA</span><span class="stack-chip">Plan de recette</span></div>
+    </div>
+  </div>
+  <h3 class="real-sub">Schémas réalisés d’après la plénière</h3>
+  <div class="schema-grid">
+      <figure class="schema-fig"><svg class="dg" viewBox="0 0 860 300" role="img" aria-label="IA, machine learning, deep learning et IA générative"><defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs><circle cx="190" cy="160" r="130" style="fill:rgba(0,229,200,0.06);stroke:var(--accent);stroke-width:1.2"/><circle cx="190" cy="190" r="100" style="fill:rgba(0,229,200,0.12);stroke:var(--accent);stroke-width:1.2"/><circle cx="190" cy="220" r="70" style="fill:rgba(0,229,200,0.2);stroke:var(--accent);stroke-width:1.2"/><circle cx="190" cy="250" r="40" style="fill:rgba(0,229,200,0.32);stroke:var(--accent);stroke-width:1.2"/><text class="t" x="190" y="45">IA</text><text class="t" x="190" y="105">Machine learning</text><text class="t" x="190" y="165">Deep learning</text><text class="t" x="190" y="250">IA gén.</text><text class="l h" x="350" y="50">IA</text><text class="l s" x="350" y="70">simuler l’intelligence humaine avec des machines</text><text class="l h" x="350" y="110">Machine learning</text><text class="l s" x="350" y="130">apprendre à partir de données, sans programmer chaque tâche</text><text class="l h" x="350" y="170">Deep learning</text><text class="l s" x="350" y="190">réseaux de neurones multicouches, données non structurées</text><text class="l h" x="350" y="230">IA générative</text><text class="l s" x="350" y="250">créer du texte, de l’image, du code ou de l’audio</text></svg><figcaption>Emboîtement des notions : l’IA générative est un sous-ensemble du deep learning, lui-même sous-ensemble du machine learning, lui-même sous-ensemble de l’IA.</figcaption></figure>
+      <figure class="schema-fig"><svg class="dg" viewBox="0 0 700 300" role="img" aria-label="Principe de l’IA générative"><defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs><rect class="o" x="10" y="10" width="680" height="280" rx="10"/><text class="s" x="62" y="30">Application</text><rect class="b" x="30" y="60" width="130" height="50" rx="6"/><text x="95.0" y="85.0">Instruction</text><line class="a" x1="160" y1="85" x2="260" y2="85" marker-end="url(#m4)"/><rect class="o" x="30" y="190" width="130" height="60" rx="6"/><text x="95.0" y="212.0">Données</text><text x="95.0" y="228.0">supplémentaires</text><text class="s" x="95" y="266">facultatif</text><line class="a ad" x1="160" y1="220" x2="260" y2="220" marker-end="url(#m4)"/><rect class="m" x="260" y="50" width="260" height="200" rx="8"/><text class="h" x="390" y="72">MODÈLE GÉNÉRATIF</text><rect class="b" x="285" y="100" width="210" height="45" rx="6"/><text x="390.0" y="122.5">Algorithmes Deep Learning</text><rect class="b" x="285" y="190" width="210" height="45" rx="6"/><text x="390.0" y="204.5">Jeu de données</text><text x="390.0" y="220.5">d’entraînement</text><line class="a" x1="390" y1="190" x2="390" y2="145" marker-end="url(#m4)"/><text class="s" x="440" y="170">pré-entraîné</text><line class="a" x1="520" y1="150" x2="570" y2="150" marker-end="url(#m4)"/><rect class="b" x="570" y="125" width="100" height="50" rx="6"/><text x="620.0" y="150.0">Réponse</text></svg><figcaption>Principe de l’IA générative : une instruction, éventuellement complétée de données supplémentaires, est traitée par un modèle pré-entraîné qui produit la réponse.</figcaption></figure>
+      <figure class="schema-fig"><svg class="dg" viewBox="0 0 820 300" role="img" aria-label="Les quatre couches de l’IA générative"><defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs><polygon class="m" points="180,20 215,80 145,80"/><text class="t" x="180" y="60">App.</text><polygon class="m" points="140,86 220,86 240,146 120,146"/><text class="t" x="180" y="118">IA</text><polygon class="m" points="115,152 245,152 265,212 95,212"/><text class="t" x="180" y="184">Cloud</text><polygon class="m" points="90,218 270,218 290,278 70,278"/><text class="t" x="180" y="250">Hardware</text><text class="l h" x="330" y="50">Applications</text><text class="l s" x="330" y="70">Microsoft Copilot, Hugging Face, Perplexity, n8n</text><text class="l h" x="330" y="116">IA (modèles)</text><text class="l s" x="330" y="136">OpenAI, Anthropic, Google, Mistral AI, Meta</text><text class="l h" x="330" y="182">Cloud</text><text class="l s" x="330" y="202">AWS, Microsoft Azure, Google, OVHcloud</text><text class="l h" x="330" y="248">Hardware</text><text class="l s" x="330" y="268">Nvidia, Intel, AMD, Google, ASML</text></svg><figcaption>Les acteurs majeurs, en quatre couches : matériel, cloud, modèles d’IA et applications.</figcaption></figure>
+      <figure class="schema-fig"><svg class="dg" viewBox="0 0 600 150" role="img" aria-label="Schéma d’un LLM simple"><defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs><rect class="b" x="20" y="50" width="120" height="50" rx="6"/><text x="80.0" y="75.0">Instruction</text><line class="a" x1="140" y1="75" x2="230" y2="75" marker-end="url(#m1)"/><rect class="m" x="230" y="35" width="140" height="80" rx="6"/><text x="300.0" y="75.0">LLM</text><line class="a" x1="370" y1="75" x2="460" y2="75" marker-end="url(#m1)"/><rect class="b" x="460" y="50" width="120" height="50" rx="6"/><text x="520.0" y="75.0">Réponse</text></svg><figcaption>Un LLM simple : une instruction entre, une réponse sort.</figcaption></figure>
+      <figure class="schema-fig"><svg class="dg" viewBox="0 0 700 210" role="img" aria-label="Schéma d’un workflow IA"><defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs><rect class="b" x="10" y="55" width="110" height="50" rx="6"/><text x="65.0" y="80.0">Instruction</text><line class="a" x1="120" y1="80" x2="170" y2="80" marker-end="url(#m2)"/><rect class="m" x="170" y="45" width="90" height="70" rx="6"/><text x="215.0" y="80.0">LLM</text><line class="a" x1="260" y1="80" x2="310" y2="80" marker-end="url(#m2)"/><rect class="m" x="310" y="45" width="90" height="70" rx="6"/><text x="355.0" y="80.0">LLM</text><line class="a" x1="400" y1="80" x2="450" y2="80" marker-end="url(#m2)"/><rect class="m" x="450" y="45" width="90" height="70" rx="6"/><text x="495.0" y="80.0">LLM</text><line class="a" x1="540" y1="80" x2="585" y2="80" marker-end="url(#m2)"/><rect class="b" x="585" y="50" width="105" height="60" rx="6"/><text x="637.5" y="72.0">Réponse</text><text x="637.5" y="88.0">ou action</text><line class="a ad" x1="215" y1="115" x2="215" y2="150" marker-end="url(#m2)"/><rect class="o" x="160" y="150" width="110" height="36" rx="6"/><text x="215.0" y="168.0">Outils</text><line class="a ad" x1="355" y1="115" x2="355" y2="150" marker-end="url(#m2)"/><rect class="o" x="300" y="150" width="110" height="36" rx="6"/><text x="355.0" y="168.0">Données</text></svg><figcaption>Un workflow IA : plusieurs LLM enchaînés dans un ordre fixé à l’avance, chacun pouvant s’appuyer sur des outils ou des données.</figcaption></figure>
+      <figure class="schema-fig"><svg class="dg" viewBox="0 0 700 290" role="img" aria-label="Schéma d’un agent IA"><defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs><rect class="b" x="10" y="40" width="110" height="50" rx="6"/><text x="65.0" y="65.0">Instruction</text><line class="a" x1="120" y1="65" x2="200" y2="65" marker-end="url(#m3)"/><rect class="m" x="200" y="25" width="200" height="80" rx="6"/><text x="300.0" y="65.0">Master agent</text><line class="a" x1="400" y1="65" x2="500" y2="65" marker-end="url(#m3)"/><rect class="b" x="500" y="40" width="150" height="50" rx="6"/><text x="575.0" y="57.0">Réponse</text><text x="575.0" y="73.0">ou action</text><line class="a" x1="120" y1="195" x2="250" y2="105" marker-end="url(#m3)" marker-start="url(#m3)"/><line class="a" x1="320" y1="195" x2="320" y2="105" marker-end="url(#m3)" marker-start="url(#m3)"/><line class="a ad" x1="520" y1="195" x2="380" y2="105" marker-end="url(#m3)" marker-start="url(#m3)"/><rect class="m" x="60" y="195" width="120" height="60" rx="6"/><text x="120.0" y="225.0">LLM</text><rect class="m" x="260" y="195" width="120" height="60" rx="6"/><text x="320.0" y="225.0">LLM</text><rect class="m" x="460" y="195" width="120" height="60" rx="6"/><text x="520.0" y="225.0">LLM</text><line class="a" x1="180" y1="225" x2="260" y2="225" marker-end="url(#m3)" marker-start="url(#m3)"/><line class="a ad" x1="380" y1="225" x2="460" y2="225" marker-end="url(#m3)" marker-start="url(#m3)"/><text class="s" x="120" y="275">outils</text><text class="s" x="320" y="275">données</text><text class="s" x="520" y="275">outils + données</text></svg><figcaption>Un agent IA : un « master agent » reçoit l’instruction, répartit le travail entre plusieurs LLM qui échangent entre eux, puis renvoie une réponse ou une action.</figcaption></figure>
+  </div>
+  <h3 class="real-sub">Les quatre risques de l’IA vus au séminaire</h3>
+  <div class="stage-intro">
+    <div class="stage-fact"><div class="k">Hallucinations</div><div class="v" style="font-size:0.85rem;color:var(--muted);">Une information fausse mais présentée de façon crédible. Parade : vérifier noms, chiffres et faits, ne jamais copier-coller sans relecture.</div></div>
+    <div class="stage-fact"><div class="k">Sécurité des données</div><div class="v" style="font-size:0.85rem;color:var(--muted);">Les données saisies peuvent servir à entraîner les modèles. Parade : anonymiser, éviter les outils gratuits, utiliser les outils validés par la direction.</div></div>
+    <div class="stage-fact"><div class="k">Éthique et emploi</div><div class="v" style="font-size:0.85rem;color:var(--muted);">L’IA absorbe les tâches à faible valeur ajoutée ; la valeur se déplace vers l’humain. Parade : apprendre à l’utiliser.</div></div>
+    <div class="stage-fact"><div class="k">Environnement</div><div class="v" style="font-size:0.85rem;color:var(--muted);">Une requête consomme nettement plus qu’une recherche web. Parade : n’utiliser l’IA que si elle apporte quelque chose, soigner son prompt.</div></div>
+  </div>
+  <p class="real-desc" style="margin-top:1rem;">Conclusion de la plénière : l’IA est un outil qu’il faut apprendre à utiliser, pour gagner en qualité et en rapidité.</p>
+</div>
+
+<div class="sec-block" id="stg-competences">
+  <div class="section-header"><div class="section-tag">05 / Compétences</div><h2 class="section-title">Compétences du référentiel mobilisées</h2></div>
+  <div class="comp-wrap"><table class="comp-table"><thead><tr><th>Réalisation</th><th>Compétences</th></tr></thead><tbody><tr><td>Refonte du MOOC de Lutèce</td><td>Mettre à disposition un service · Accompagner les utilisateurs · Réaliser les tests d’intégration et d’acceptation</td></tr><tr><td>Plugin Lutece</td><td>Participer à l’évolution d’un site Web · Traiter des demandes concernant les applications</td></tr><tr><td>Environnement de développement</td><td>Déployer un service · Gérer le patrimoine informatique</td></tr><tr><td>Droits et habilitations</td><td>Mettre en place et vérifier les niveaux d’habilitation associés à un service</td></tr><tr><td>Conventions de codage</td><td>Exploiter des référentiels, normes et standards</td></tr><tr><td>Séminaire IA et atelier de recette</td><td>Travailler en mode projet · Mettre en œuvre des outils et stratégies de veille informationnelle</td></tr></tbody></table></div>
+</div>
+  <a href="#parcours" class="back-link" onclick="closeStage(event)" style="margin-top:3rem;">← Retour à mon parcours professionnel</a>
+</section>
+
+<section id="projets">
+  <div class="section-header">
+    <div class="section-tag">04 / Projets</div>
+    <h2 class="section-title">Mes projets</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-img">
+        <div class="proj-placeholder p1">E-Commerce</div>
+      </div>
+      <div class="project-body">
+        <div class="project-type">Projet scolaire</div>
+        <div class="project-name">site de restauration en ligne</div>
+        <div class="project-desc">Site e-commerce statique avec panier, filtres produits et interface responsive. Entièrement réalisé en HTML, CSS et JavaScript vanilla.</div>
+        <div class="project-stack">
+          <span class="stack-chip">HTML</span>
+          <span class="stack-chip">CSS</span>
+          <span class="stack-chip">JavaScript</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-img">
+        <div class="proj-placeholder p1">E-Commerce</div>
+      </div>
+      <div class="project-body">
+        <div class="project-type">Projet scolaire</div>
+        <div class="project-name">Supermarché</div>
+        <div class="project-desc">Site e-commerce dynamique avec panier, produits et interface responsive. Entièrement réalisé en HTML, CSS et C# .</div>
+        <div class="project-stack">
+          <span class="stack-chip">HTML</span>
+          <span class="stack-chip">CSS</span>
+          <span class="stack-chip"> C# </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img">
+        <div class="proj-placeholder p2">Portfolio</div>
+      </div>
+      <div class="project-body">
+        <div class="project-type">Projet personnel</div>
+        <div class="project-name">Portfolio v2</div>
+        <div class="project-desc">Portfolio personnel développé en PHP avec un système de routing maison, gestion des projets via JSON et thème dynamique.</div>
+        <div class="project-stack">
+          <span class="stack-chip">PHP</span>
+          <span class="stack-chip">CSS</span>
+          <span class="stack-chip">JSON</span>
+        </div>
+       </div>
+    </div>
+</section>
+
+<section id="certifications">
+  <div class="section-header">
+    <div class="section-tag">05 / Certifications</div>
+    <h2 class="section-title">Certifications</h2>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-org">ANSSI</div>
+      <div class="cert-name">MOOC SecNumAcadémie</div>
+      <div class="cert-year">Obtenue le 15/02/2026</div>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.7;">Attestation de suivi des quatre modules du MOOC SecNumacadémie de l'ANSSI : panorama de la SSI, sécurité de l'authentification, sécurité sur Internet, sécurité du poste de travail et nomadisme. Scores de 84 % à 92 %.</p>
+      <a class="cert-link" style="display:block" href="certificats/attestation-anssi.pdf" target="_blank" rel="noopener">Voir le certificat →</a>
+    </div>
+    <div class="cert-card">
+      <div class="cert-org">CNIL</div>
+      <div class="cert-name">Formation MOOC de la CNIL</div>
+      <div class="cert-year">Obtenue en 2025 (du 11/09/25 au 03/10/25)</div>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.7;">Attestations de suivi des quatre modules du MOOC « L'atelier RGPD » de la CNIL : le RGPD et ses notions clés, les principes de la protection des données, les responsabilités des acteurs, le DPO et les outils de la conformité. Scores de 80 % à 100 %.</p>
+      <a class="cert-link" style="display:block" href="certificats/cnil-module-1.pdf" target="_blank" rel="noopener">Voir le module 1 →</a><a class="cert-link" style="display:block" href="certificats/cnil-module-2.pdf" target="_blank" rel="noopener">Voir le module 2 →</a><a class="cert-link" style="display:block" href="certificats/cnil-module-3.pdf" target="_blank" rel="noopener">Voir le module 3 →</a><a class="cert-link" style="display:block" href="certificats/cnil-module-4.pdf" target="_blank" rel="noopener">Voir le module 4 →</a>
+    </div>
+    <div class="cert-card">
+      <div class="cert-org">Club EBIOS</div>
+      <div class="cert-name">Introduction à la méthode EBIOS Risk Manager</div>
+      <div class="cert-year">Obtenue le 15/01/2026</div>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.7;">Certificat de réalisation du MOOC du Club EBIOS, suivi à distance (3 heures).</p>
+      <a class="cert-link" href="certificats/certificat-club-ebios.pdf" target="_blank" rel="noopener">Voir le certificat →</a>
+    </div>
+    <div class="cert-card">
+      <div class="cert-org">Pix</div>
+      <div class="cert-name">Formation PIX</div>
+      <div class="cert-year">Obtenue en 2027</div>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.7;">Première certification de la spécialisation Google Cybersecurity sur Coursera. Couvre les fondamentaux de la sécurité informatique.</p>
+      <span class="cert-link" style="color:var(--muted);cursor:default;">Certificat bientôt disponible</span>
+    </div>
+  </div>
+</section>
+
+<section id="synthese"><div class="section-header"><div class="section-tag">06 / Épreuve E5</div><h2 class="section-title">Tableau de synthèse</h2></div><p class="txt intro">BTS SIO, option SLAM. IDI ISSILAMOU Alidis, lycée Louis Armand (Paris 15e). Chaque réalisation renvoie à sa présentation sur ce site.</p><div class="synth"><table><thead><tr><th>Réalisation et productions associées</th><th>Période</th><th>Gérer le patrimoine informatique</th><th>Répondre aux incidents et aux demandes d’assistance et d’évolution</th><th>Développer la présence en ligne de l’organisation</th><th>Travailler en mode projet</th><th>Mettre à disposition des utilisateurs un service informatique</th><th>Organiser son développement professionnel</th></tr></thead><tbody><tr class="grp"><th colspan="8">Réalisations en cours de formation</th></tr><tr><td><a href="#projets">Site de restauration en ligne</a><small>HTML, CSS, JavaScript</small></td><td>à compléter</td><td></td><td></td><td class="ok" aria-label="oui">✓</td><td></td><td></td><td></td></tr><tr><td><a href="#projets">Site e-commerce « Supermarché »</a><small>HTML, CSS, C#</small></td><td>à compléter</td><td></td><td></td><td class="ok" aria-label="oui">✓</td><td></td><td></td><td></td></tr><tr><td><a href="#projets">Portfolio</a><small>PHP, CSS, JSON</small></td><td>à compléter</td><td></td><td></td><td class="ok" aria-label="oui">✓</td><td></td><td></td><td class="ok" aria-label="oui">✓</td></tr><tr><td><a href="#veille">Veille technologique sur le Big Data</a><small>Document de veille</small></td><td>à compléter</td><td></td><td></td><td></td><td></td><td></td><td class="ok" aria-label="oui">✓</td></tr><tr><td><a href="#certifications">MOOC « L’atelier RGPD » (CNIL)</a><small>Attestations</small></td><td>11/09/25 au 03/10/25</td><td></td><td></td><td></td><td></td><td></td><td class="ok" aria-label="oui">✓</td></tr><tr><td><a href="#certifications">MOOC SecNumacadémie (ANSSI)</a><small>Attestation</small></td><td>obtenue le 15/02/26</td><td></td><td></td><td></td><td></td><td></td><td class="ok" aria-label="oui">✓</td></tr><tr><td>Création d’une machine virtuelle<small>à compléter</small></td><td>à compléter</td><td class="ok" aria-label="oui">✓</td><td></td><td></td><td></td><td class="ok" aria-label="oui">✓</td><td></td></tr><tr><td>Installation d’une IA agentique<small>à compléter</small></td><td>à compléter</td><td></td><td></td><td></td><td></td><td class="ok" aria-label="oui">✓</td><td class="ok" aria-label="oui">✓</td></tr><tr><td><a href="#certifications">Certification Club EBIOS (EBIOS Risk Manager)</a><small>Certificat de réalisation</small></td><td>obtenue le 15/01/26</td><td></td><td></td><td></td><td></td><td></td><td class="ok" aria-label="oui">✓</td></tr><tr class="grp"><th colspan="8">Réalisations en milieu professionnel, première année</th></tr><tr><td><a href="#stage-2026" onclick="openStage(event)">Refonte du MOOC de Lutèce</a><small>Pages Markdown, tests</small></td><td>18/05/26 au 19/06/26</td><td></td><td></td><td></td><td></td><td class="ok" aria-label="oui">✓</td><td></td></tr><tr><td><a href="#stage-2026" onclick="openStage(event)">Plugin Lutece</a><small>Java, FreeMarker, Maven</small></td><td>19/05/26 au 21/05/26</td><td></td><td class="ok" aria-label="oui">✓</td><td class="ok" aria-label="oui">✓</td><td></td><td></td><td></td></tr><tr><td><a href="#stage-2026" onclick="openStage(event)">Environnement de développement</a><small>JDK, Maven, Tomcat</small></td><td>20/05/26 au 20/05/26</td><td class="ok" aria-label="oui">✓</td><td></td><td></td><td></td><td class="ok" aria-label="oui">✓</td><td></td></tr><tr><td><a href="#stage-2026" onclick="openStage(event)">Droits et habilitations</a><small>Étude des niveaux de droits</small></td><td>26/05/26 au 27/05/26</td><td class="ok" aria-label="oui">✓</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a href="#stage-2026" onclick="openStage(event)">Conventions de codage</a><small>Règles de nommage</small></td><td>01/06/26 au 01/06/26</td><td class="ok" aria-label="oui">✓</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><a href="#stage-2026" onclick="openStage(event)">Séminaire IA et atelier de recette</a><small>Plan de test, schémas</small></td><td>22/05/26 au 22/05/26</td><td></td><td></td><td></td><td class="ok" aria-label="oui">✓</td><td></td><td class="ok" aria-label="oui">✓</td></tr><tr class="grp"><th colspan="8">Réalisations en milieu professionnel, seconde année</th></tr><tr><td colspan="8">à compléter</td></tr></tbody></table></div></section>
+
+<section id="veille"><div class="section-header"><div class="section-tag">07 / Veille technologique</div><h2 class="section-title">Le Big Data</h2></div><p class="txt intro">Smartphones, transactions bancaires, objets connectés, satellites : des milliards de données sont produites chaque seconde. Le Big Data réunit les technologies et méthodes pour collecter, stocker, traiter et analyser ces volumes, que les bases de données classiques ne suffisent plus à exploiter.</p><div class="skills-grid"><div class="skill-card"><div class="skill-card-title">Volume</div><p class="txt">Des quantités massives générées en continu : capteurs, réseaux sociaux, transactions, serveurs.</p></div><div class="skill-card"><div class="skill-card-title">Vitesse</div><p class="txt">Une production et un traitement de plus en plus rapides, parfois en temps réel (streaming).</p></div><div class="skill-card"><div class="skill-card-title">Variété</div><p class="txt">Données structurées (SQL), semi-structurées (JSON, logs) ou non structurées (images, vidéos, audio).</p></div><div class="skill-card"><div class="skill-card-title">Véracité et valeur</div><p class="txt">Garantir la fiabilité des données pour en tirer des informations utiles à la décision.</p></div></div><blockquote><strong>Problématique.</strong> Comment les organisations peuvent-elles exploiter efficacement le Big Data, de la collecte au traitement en temps réel et à l’IA, tout en garantissant la qualité, la sécurité, la conformité au RGPD et la maîtrise des coûts ?</blockquote><!-- À compléter : méthodologie et outils de veille --></section>
+
+<section id="contact">
+  <div class="section-header">
+    <div class="section-tag">08 / Contact</div>
+    <h2 class="section-title">Me contacter</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <a href="mailto:alidis_idi_issilamou@hotmail.com" class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-sub">Email</div>
+          <div class="contact-text">alidis.idiissilamou@email.fr</div>
+        </div>
+      </a>
+      <a href="https://github.com/Alidisidi?tab=repositories" class="contact-item">
+        <div class="contact-icon">⌨️</div>
+        <div>
+          <div class="contact-sub">GitHub</div>
+          <div class="contact-text">github.com/alidisidiissilamou</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/alidis-idi-issilamou-579093266/" class="contact-item">
+        <div class="contact-icon">💼</div>
+        <div>
+          <div class="contact-sub">LinkedIn</div>
+          <div class="contact-text">linkedin/in/alidis-idi-issilamou</div>
+        </div>
+      </a>
+      <div class="contact-item" style="cursor:default;">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-sub">Localisation</div>
+          <div class="contact-text">Nemours, Île de france — France</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label>Votre nom</label>
+        <input type="text" placeholder="Jean Dupont">
+      </div>
+      <div class="form-group">
+        <label>Votre email</label>
+        <input type="email" placeholder="jean@example.com">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Bonjour, je suis intéressé par votre profil pour..."></textarea>
+      </div>
+      <button class="btn-primary" style="align-self:flex-start;" onclick="this.textContent='Message envoyé ✓'; this.style.background='#00e5c8'">Envoyer →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-copy">© 2026 Alidis IDI ISSILAMOU · Conçu avec soin</div>
+  <div class="footer-links">
+    <a href="#">Mentions légales</a>
+    <a href="#accueil">Retour en haut ↑</a>
+  </div>
+</footer>
+
+<script>
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  btn.classList.add('active');
+}
+
+function openStage(e) {
+  if (e) e.preventDefault();
+  var el = document.getElementById('stage-2026');
+  el.classList.add('open');
+  el.scrollIntoView({ behavior: 'smooth' });
+}
+function closeStage(e) {
+  if (e) e.preventDefault();
+  document.getElementById('stage-2026').classList.remove('open');
+  document.getElementById('parcours').scrollIntoView({ behavior: 'smooth' });
+}
+if (location.hash === '#stage-2026') openStage();
+
+// Statistiques de l'accueil calculées d'après le contenu du site
+(function () {
+  function set(id, n) { var el = document.getElementById(id); if (el && n > 0) el.textContent = n; }
+  var projets = document.querySelectorAll('#projets .project-card').length;
+  var certifs = document.querySelectorAll('#certifications .cert-card').length;
+  var techno = Array.prototype.filter.call(document.querySelectorAll('#competences .skill-tag'), function (t) {
+    return !/^\s*(RGPD|E-?BIOS)/i.test(t.textContent);
+  }).length;
+  var stages = Array.prototype.filter.call(document.querySelectorAll('#tab-pro .timeline-item'), function (it) {
+    var r = it.querySelector('.timeline-role');
+    return r && /^\s*Stage/i.test(r.textContent) && !it.closest('#stage-2026');
+  }).length;
+  set('stat-projets', projets); set('stat-certifs', certifs); set('stat-techno', techno); set('stat-stages', stages);
+})();
+
+// Intersection observer for scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.skill-card, .project-card, .cert-card, .timeline-item, .info-row, .contact-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+<script>
+(function(){
+var b=document.body,t=document.getElementById('toggle'),m=matchMedia('(max-width:900px)'),x=0;
+var links=document.querySelectorAll('#side a');
+function sync(){t.setAttribute('aria-expanded',m.matches?b.classList.contains('menu'):!b.classList.contains('mini'))}
+function menu(o){b.classList.toggle('menu',o);sync()}
+t.onclick=function(){b.classList.toggle(m.matches?'menu':'mini');sync()};
+document.getElementById('veil').onclick=function(){menu(false)};
+links.forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-x;if(!m.matches)return;if(x<30&&d>60)menu(true);if(d<-60&&b.classList.contains('menu'))menu(false)});
+var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('active',a.hash==='#'+e.target.id)})})},{rootMargin:'-30% 0px -65% 0px'});
+document.querySelectorAll('section[id]').forEach(function(s){spy.observe(s)});
+sync();
+})();
+</script>
+</body>
+</html>
