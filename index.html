@@ -735,6 +735,28 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 #side a.active{box-shadow:inset 3px 0 0 var(--accent)}
 .side-stats .stat-num{text-shadow:0 0 18px rgba(0,229,200,.45)}
 @media(prefers-reduced-motion:reduce){body::before,.section-title{animation:none}#net{display:none}}
+
+:root{--bg:#1a1d27;--bg2:#222633;--bg3:#2b3040;--text:#f4f5fa;--muted:#aab0c4;--border:transparent}
+.hero-grid,#net{display:none}
+.hero-tag::before,.cert-card::before,.timeline::before{display:none}
+.hero-stats,.side-stats,footer,.schema-fig figcaption{border-top:0}
+.role-link{border-bottom:0;text-decoration:underline;text-underline-offset:4px}
+.comp-table th,.comp-table td{border-bottom:0}
+.comp-table tbody tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.synth{border:0}.synth th,.synth td{border:0}
+.synth tbody tr:nth-child(even) td{background:rgba(255,255,255,.035)}
+.btn-ghost,.tab-btn,.skill-tag,.stack-chip,#competences .skill-tag.sk,#toggle,.cm-box,.cm-tabs button,.profil-highlight,.info-row,.contact-item,.stage-fact,.real-card,.schema-fig,.cert-box,.form-group input,.form-group textarea,.cert-form input,#side .home,#side{border:0}
+.btn-ghost,.tab-btn{background:var(--bg3)}
+#competences .skill-tag.sk{background:rgba(255,255,255,.06)}
+.form-group input,.form-group textarea,.cert-form input{background:var(--bg3)}
+input:focus,textarea:focus{outline:2px solid var(--accent)}
+#side .home{background:rgba(0,229,200,.14)}
+#side hr{border:0;height:0;margin:.35rem 0}
+#side{box-shadow:10px 0 34px -14px rgba(0,0,0,.55)}
+.cm-tabs .on{background:rgba(0,229,200,.16)}
+body::before{background:radial-gradient(650px 450px at 15% 10%,rgba(0,229,200,.16),transparent 70%),radial-gradient(750px 550px at 90% 80%,rgba(123,92,250,.20),transparent 70%)}
+[class$="-card"],[class*="-card "],.synth,blockquote{background:radial-gradient(240px circle at var(--mx,-999px) var(--my,-999px),rgba(0,229,200,.16),transparent 60%),linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.04));border:0;box-shadow:0 10px 30px -14px rgba(0,0,0,.55)}
+[class$="-card"]:hover,[class*="-card "]:hover{box-shadow:0 22px 44px -18px rgba(0,229,200,.38)}
 </style>
 </head>
 <body>
@@ -1418,12 +1440,6 @@ addEventListener('keydown',function(e){if(!m.hidden&&e.key==='Escape')fermer()})
 var K='[class$="-card"],[class*="-card "]';
 document.addEventListener('mousemove',function(e){var c=e.target.closest&&e.target.closest(K);if(c){var r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
 document.addEventListener('mouseout',function(e){var c=e.target.closest&&e.target.closest(K);if(c){c.style.removeProperty('--mx');c.style.removeProperty('--my')}});
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var c=document.createElement('canvas');c.id='net';document.body.prepend(c);var x=c.getContext('2d'),W,H,P=[],N=55;
-function R(){W=c.width=innerWidth;H=c.height=innerHeight}R();addEventListener('resize',R);
-for(var i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3});
-(function T(){x.clearRect(0,0,W,H);P.forEach(function(p,i){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;x.fillStyle='rgba(0,229,200,.7)';x.fillRect(p.x,p.y,2,2);
-for(var j=i+1;j<N;j++){var q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<140){x.strokeStyle='rgba(123,92,250,'+.28*(1-d/140)+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});requestAnimationFrame(T)})();
 })();
 </script>
 </body>
